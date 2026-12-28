@@ -149,7 +149,7 @@ func drawToasts(dst *ebiten.Image) {
 	t := toasts[0]
 	k := ease(float64(t.t)/24) * ease(float64(260-t.t)/30)
 	r := Rect{W/2 - 330, H + 14 - 130*k, 660, 96}
-	Round(dst, r, 14, rgba(16, 22, 34, .94*k))
+	Round(dst, r, 14, rgba(42, 25, 14, .94*k))
 	RoundLine(dst, r, 14, 2, fade(cGold, k))
 	Spin(dst, art("seal"), r.X+54, r.CY(), 74, 0, k)
 	Text(dst, t.a, Title, 25, r.X+106, r.Y+33, fade(cGold, k), Left)

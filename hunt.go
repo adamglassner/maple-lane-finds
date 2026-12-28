@@ -530,11 +530,10 @@ func (h *Hunt) drawPlace(dst *ebiten.Image) {
 		Ring(v, cx, cy, r+9, 1.5, fade(cCream, a*.7))
 	}
 	for _, m := range h.marks {
-		c := rgba(226, 238, 252, m.k)
-		for i := 0.0; i < 6; i++ {
-			a := i * math.Pi / 3
-			Line(v, m.x, m.y, m.x+22*math.Cos(a), m.y+22*math.Sin(a), 2.4, c)
-			Line(v, m.x+13*math.Cos(a), m.y+13*math.Sin(a), m.x+20*math.Cos(a+.4), m.y+20*math.Sin(a+.4), 1.8, c)
+		// a wrong click: a little red-brown cross
+		for _, d := range [][2]float64{{1, 1}, {1, -1}} {
+			Line(v, m.x-15*d[0], m.y-15*d[1], m.x+15*d[0], m.y+15*d[1], 6, rgba(30, 14, 6, .6*m.k))
+			Line(v, m.x-14*d[0], m.y-14*d[1], m.x+14*d[0], m.y+14*d[1], 3.6, rgba(214, 74, 34, m.k))
 		}
 	}
 	if h.freeze > 0 {

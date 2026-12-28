@@ -854,7 +854,7 @@ func (z *Seeds) Draw(dst *ebiten.Image) {
 			Circle(dst, r.CX(), r.Y+r.H-15, 6, rgba(200, 160, 80, 1))
 		}
 		if z.g[i] > 0 {
-			sp(dst, "seed_"+itoa(z.g[i]-1), r.CX(), r.CY()-6, r.W*.66, 1)
+			sp(dst, "seed_"+itoa(z.g[i]-1), r.CX(), r.CY()-6, r.W*1.05, 1)
 		}
 		if z.clash(i) {
 			RoundLine(dst, r.In(-3), 10, 4, fade(rgba(240, 90, 70, 1), .9))
@@ -872,7 +872,7 @@ func (z *Seeds) Draw(dst *ebiten.Image) {
 		if v == z.pick || hover(r) {
 			RoundLine(dst, r, 16, 3, cGold)
 		}
-		sp(dst, "seed_"+itoa(v-1), r.X+52, r.CY(), 76, 1)
+		sp(dst, "seed_"+itoa(v-1), r.X+52, r.CY(), 100, 1)
 		Text(dst, seedNames[v-1], Body, 30, r.X+108, r.CY(), cCream, Left)
 	}
 }
@@ -1109,7 +1109,13 @@ func (z *Pitchers) jug(dst *ebiten.Image, r Rect, cap, have int, sel bool, label
 		Fill(dst, Rect{b.X + 10, b.Y + b.H - h - 6, b.W - 20, 6}, rgba(250, 210, 120, .8))
 	}
 	RoundLine(dst, b, 30, 5, rgba(236, 240, 244, .85))
-	Ring(dst, b.X+b.W+14, b.Y+b.H*.42, b.H*.2, 9, rgba(236, 240, 244, .8))
+	// the handle on the right, and a little spout at the top left
+	hx, hy0, hy1 := b.X+b.W, b.Y+b.H*.2, b.Y+b.H*.62
+	hc := rgba(236, 240, 244, .8)
+	Line(dst, hx-2, hy0, hx+34, hy0+10, 9, hc)
+	Line(dst, hx+34, hy0+10, hx+40, hy1-14, 9, hc)
+	Line(dst, hx+40, hy1-14, hx-2, hy1, 9, hc)
+	Line(dst, b.X+10, b.Y+8, b.X-16, b.Y-10, 7, hc)
 	Line(dst, b.X+b.W*.15, b.Y+20, b.X+b.W*.15, b.Y+b.H-30, 4, rgba(255, 255, 255, .35))
 	if sel {
 		RoundLine(dst, r.In(-6), 24, 4, cGold)
@@ -2242,8 +2248,9 @@ func (z *Lanterns) Draw(dst *ebiten.Image) {
 		r := Rect{x + 1, y + 1, s - 2, s - 2}
 		w := z.wall[i]
 		if w >= 0 {
-			Fill(dst, r, rgba(116, 110, 98, 1))
-			Box(dst, r.In(4), 2, rgba(80, 76, 68, 1))
+			Fill(dst, r, rgba(112, 76, 44, 1)) // a crate
+			Box(dst, r.In(4), 2, rgba(70, 46, 26, 1))
+			Line(dst, r.X+5, r.CY(), r.X+r.W-5, r.CY(), 2, rgba(84, 56, 32, .8))
 			if w <= 4 {
 				c := cCream
 				cnt := 0
@@ -2262,9 +2269,9 @@ func (z *Lanterns) Draw(dst *ebiten.Image) {
 			}
 			continue
 		}
-		c := rgba(30, 40, 52, 1)
+		c := rgba(38, 30, 26, 1) // the orchard after dark
 		if z.lit(i) {
-			c = rgba(196, 140, 60, 1)
+			c = rgba(206, 150, 66, 1)
 		}
 		Fill(dst, r, c)
 		switch z.lamp[i] {
