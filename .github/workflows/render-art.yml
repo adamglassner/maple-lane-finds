@@ -1,0 +1,51 @@
+# Re-renders the game's 3D artwork (Blender's Cycles engine, headless).
+# Runs only when you click "Run workflow", or when a branch named art/* is pushed.
+# Finished pictures are attached to the run as artifacts named render-<place>.
+name: Render art
+on:
+  push:
+    branches: ["art/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  country:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libcairo2 fonts-dejavu
+      - run: pip install bpy==5.3.1 pillow cairocffi numpy
+      - name: Textures, and Harlow County by day, dusk and night
+        run: |
+          cd tools/art && export MLF_TEX=/tmp/mlf_tex && mkdir -p /tmp/out /tmp/mlf_tex
+          python textures.py
+          python city.py 640 | grep -v '^Fra' | tail -1; python city.py 640 roof | grep -v '^Fra' | tail -1
+          cp /tmp/vista.png /tmp/vista2.png /tmp/mlf_tex/ && python textures.py && python textures_frost.py && python textures_fall.py
+          for t in day dusk night; do python country.py 1920 $t | grep -v '^Fra' | tail -1; done
+          cp /tmp/vista.png /tmp/vista_dusk.png /tmp/vista_night.png /tmp/mlf_tex/ && cp /tmp/vista.png /tmp/vista_dusk.png /tmp/vista_night.png /tmp/out/
+      - uses: actions/cache/save@v4
+        with: { path: /tmp/mlf_tex, key: "tex-${{ github.sha }}" }
+      - uses: actions/upload-artifact@v4
+        with: { name: render-country, path: /tmp/out, retention-days: 7 }
+  scene:
+    needs: country
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        place: [mill, farmstand, schoolhouse, pieshop, sewingroom, fair, maze, orchard]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/cache/restore@v4
+        with: { path: /tmp/mlf_tex, key: "tex-${{ github.sha }}", fail-on-cache-miss: true }
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libcairo2 fonts-dejavu
+      - run: pip install bpy==5.3.1 pillow cairocffi numpy
+      - run: cd tools/art && export MLF_TEX=/tmp/mlf_tex && python scenes.py ${{ matrix.place }} 2560 64 /tmp/out | grep -v '^Fra\|Saved'
+      - uses: actions/upload-artifact@v4
+        with: { name: "render-${{ matrix.place }}", path: /tmp/out, retention-days: 7 }

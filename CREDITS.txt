@@ -1,0 +1,11 @@
+MIDNIGHT LANE FINDS  (v@VERSION@)
+
+Story, scenes, puzzles, music and sound: Ironite.
+Finale tune: Auld Lang Syne, traditional Scottish melody (public domain).
+
+3D scenes modelled in code and rendered with Blender Cycles (blender.org).
+Built with Go and Ebitengine (Apache License 2.0, ebitengine.org).
+Lettering: Limelight, EB Garamond and La Belle Aurore (SIL Open Font License
+1.1). See FONT-LICENSES.txt.
+
+Port Ellery and everyone in it are made up.
