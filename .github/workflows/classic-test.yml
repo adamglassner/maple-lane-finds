@@ -1,0 +1,27 @@
+name: Classic test
+on:
+  push:
+    branches: ["ci/**"]
+permissions:
+  contents: read
+jobs:
+  classic:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build Classic
+        shell: bash
+        run: |
+          cd classic
+          python -m pip install --quiet -r requirements.txt "pyinstaller>=6.6"
+          python tools/make_version_info.py
+          pyinstaller --noconfirm --clean MapleLaneFindsClassic.spec
+          ls -la dist/MapleLaneFindsClassic.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: classic
+          path: classic/dist/MapleLaneFindsClassic.exe
+
