@@ -1,0 +1,32 @@
+# Turns a finished "Render art" run into the game's assets and commits them back to this branch.
+# Push a branch named pack/* with the render run's id in tools/render-run.txt.
+name: Pack art
+on:
+  push:
+    branches: ["pack/**"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install numpy pillow opencv-python-headless
+      - name: Download the renders
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/r && cd /tmp/r && gh run download "$(tr -d ' \n' < $GITHUB_WORKSPACE/tools/render-run.txt)" --repo "$GITHUB_REPOSITORY"
+          mkdir -p /tmp/all && cp render-*/* /tmp/all/ && ls /tmp/all | head -60
+      - name: Pack
+        run: |
+          python tools/pack.py /tmp/all assets
+          python tools/ui_art.py /tmp/all tools/logo_raw.png assets installer/assets store
+          cp /tmp/all/vista.png /tmp/all/vista_dusk.png /tmp/all/vista_night.png /tmp/ 2>/dev/null || true
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A assets store installer/assets icon-1024.png
+          git commit -m "Pack the rendered scenes into assets" && git push
