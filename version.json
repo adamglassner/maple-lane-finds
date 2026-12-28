@@ -1,12 +1,13 @@
 {
-  "latest_version": "1.0.0",
-  "release_date": "2026-10-31",
+  "latest_version": "2.0.0",
+  "release_date": "2026-12-28",
   "changelog": [
-    "First release of Maple Lane Finds!",
-    "Five cozy autumn scenes to search, with ten hidden items each.",
-    "Five puzzles: Pumpkin Pairs, Barn Differences, Pie Picture Slide, Corn Maze Path and Harvest Code.",
-    "Relaxed, Normal and Challenge modes, adjustable text size, music and sound volume."
+    "Maple Lane Finds 2: a brand-new, high-quality edition in the style of Frosted Lane Finds and Midnight Lane Finds.",
+    "A full eight-chapter story, Maple Lane Gold, with eight realistic 3D autumn scenes and more than 100 objects to find.",
+    "Eight new, much harder puzzles, made fresh every time.",
+    "New music, achievements, and the original game included as Classic (v1) on the main menu, with your saves.",
+    "The update moves the game into the Ironite folder, so Ironite Launcher finds it. Windows may ask for permission."
   ],
-  "windows_installer_url": "https://github.com/adamglassner/maple-lane-finds/releases/download/v1.0.0/MapleLaneFinds-Setup-1.0.0.exe",
-  "sha256": "05b5411b51560827bea30449461b09639d7eab779b07531e81e3e6240bcf55b2"
+  "windows_installer_url": "https://github.com/adamglassner/maple-lane-finds/releases/download/v2.0.0/MapleLaneFinds-Setup-v2.0.0.exe",
+  "sha256": "7822b21957a84805f8510b932e87a2e0de9bd4d4609d345164a174320f4ae3d4"
 }

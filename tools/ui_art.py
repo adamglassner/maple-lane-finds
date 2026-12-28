@@ -63,7 +63,7 @@ def cover(b, w, h, cx, lw, ly, dark=.5, cy=.5):
     b = b.convert("RGB"); k = max(w / b.width, h / b.height); b = b.resize((int(b.width * k + 1), int(b.height * k + 1)), Image.LANCZOS); x = int(np.clip(b.width * cx - w / 2, 0, b.width - w)); y = int(np.clip(b.height * cy - h / 2, 0, b.height - h)); b = b.crop((x, y, x + w, y + h)); g = np.asarray(b).astype(np.float32); t = np.linspace(0, 1, h)[:, None, None]; g *= 1 - dark * np.clip((t - .5) * 2.4, 0, 1); b = Image.fromarray(g.clip(0, 255).astype(np.uint8))
     if lw: l = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS); b.paste(l, (int(ly[0] * w - lw / 2), int(ly[1] * h - l.height / 2)), l)
     return b
-cover(night, 480, 600, .5, 440, (.5, .8), .85).save(STORE + "/cover.jpg", quality=92); cover(day, 1600, 540, .5, 0, (0, 0), .0, .55).save(STORE + "/hero.jpg", quality=92); ic.resize((256, 256), 1).save(STORE + "/icon.png")
+cover(night, 480, 600, .5, 440, (.5, .8), .85).save(STORE + "/cover.jpg", quality=92); cover(day, 1600, 540, .5, 0, (0, 0), .0, .36).save(STORE + "/hero.jpg", quality=92); ic.resize((256, 256), 1).save(STORE + "/icon.png")
 for s, (a, b) in {100: (164, 314), 150: (246, 459), 200: (328, 604)}.items():
     cover(night, a, b, .5, int(a * .93), (.5, .82), .8).save(INST + f"/wizard-maplelane-{s}.bmp"); ic2 = ic.resize((55 * s // 100,) * 2, 1); bg = Image.new("RGB", ic2.size, "white"); bg.paste(ic2, (0, 0), ic2); bg.save(INST + f"/small-maplelane-{s}.bmp")
 print("ui art done")

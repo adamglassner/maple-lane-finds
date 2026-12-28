@@ -12,6 +12,7 @@ All notable changes to Maple Lane Finds are recorded here.
 - Eight new, much harder puzzles, each made fresh every time and checked to have exactly one answer: Sorting the Crates, The Pumpkin Plot, The Seed Drawers, The Measuring Pitchers, The Harvest Quilt, Hayride Roads, Acorn Hop and Lantern Light.
 - Relaxed, Normal and Expert difficulty, achievements (shown in Ironite Launcher too), a hint lens, Nora's map book to revisit chapters, falling leaves and sky lanterns on the menus.
 - All-new original music (a harvest waltz, a folk shuffle and more) and sound effects.
+- The original Maple Lane Finds is included: pick Classic (v1) on the main menu to play it, with your 1.0 saves.
 - Still family friendly: smiling jack-o'-lanterns, scarecrows, hay bales, corn mazes and pies, with nothing scary.
 
 ### Upgrading from 1.x
