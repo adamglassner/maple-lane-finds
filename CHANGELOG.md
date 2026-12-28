@@ -1,19 +1,21 @@
 # Changelog
 
-All notable changes to Midnight Lane Finds are recorded here.
-Versions follow Semantic Versioning (MAJOR.MINOR.PATCH).
+All notable changes to Maple Lane Finds are recorded here.
 
-## [1.0.0] - 2026-12-28
+## [2.0.0] - 2026-12-28
 
-### Added
-- First release of Midnight Lane Finds, a New Year's hidden-object mystery for Windows and the follow-up to Frosted Lane Finds. A native game written in Go.
-- A full story in eight chapters, all in one day. A lost mailbag turns up on New Year's Eve, and Josie Marlow has until midnight to learn why four friends hid the star that used to come down over Midnight Lane.
-- Eight searches in realistic 3D-rendered scenes at 2560x1440: the post office, the glass studio, the bakery, the cinema, the Lane at dusk, the hotel ballroom, the clock tower, and the rooftop at midnight.
-- More than 100 all-new objects to find, small, half covered and mixed in with the party things. Zoom in up to 3.4 times and drag to look around.
-- Ways to search: by name, by outline, by riddle, by scrambled name, by flashlight, and two new ones: names with the vowels rubbed out, and close-ups of one small part.
-- Eight puzzles of kinds not seen in the earlier games: a mail route, a bench of mirrors and light beams, a pastry box to pack, a marquee to light, a parade jam to clear, a dance floor to fill, counterweights to balance, and a star of colored glass. Nearly all are different every time you play.
-- Relaxed, Normal and Expert. Harder settings give longer lists, slower hints and tougher puzzles. Clicking wildly throws confetti over everything.
-- Scrapbook to replay any search or puzzle and reread the story, stars for each chapter, and 12 achievements that also show in Ironite Launcher.
-- Six music tracks (the finale is an arrangement of Auld Lang Syne) and 19 sound effects.
-- Fireworks and falling confetti, which can be turned off in Options.
-- Progress saves by itself, even in the middle of a search.
+### Maple Lane Finds 2: rebuilt from the ground up
+- A new, high-quality edition of Maple Lane Finds in the style of Frosted Lane Finds and Midnight Lane Finds. It is a native Windows program (no browser, no Python) that runs full screen at 1080p and above.
+- A full story in eight chapters, "Maple Lane Gold". Nora Pell comes home to her late grandfather's cider mill for harvest week and follows the trail of an apple variety that disappeared in 1972, from the last pressing to the Halloween Lantern Walk.
+- Eight searches in realistic 3D-rendered autumn scenes at 2560x1440: the cider mill, the farm stand, the schoolhouse, the pie shop, Clara's sewing room, the harvest fair, the middle of the corn maze and the old orchard. More than 100 objects to find, with zoom and drag.
+- Eight search styles: by name, by outline, scrambled words, missing vowels, riddles, close-ups, by lantern light in the dark maze, and a mixed list.
+- Eight new, much harder puzzles, each made fresh every time and checked to have exactly one answer: Sorting the Crates, The Pumpkin Plot, The Seed Drawers, The Measuring Pitchers, The Harvest Quilt, Hayride Roads, Acorn Hop and Lantern Light.
+- Relaxed, Normal and Expert difficulty, achievements (shown in Ironite Launcher too), a hint lens, Nora's map book to revisit chapters, falling leaves and sky lanterns on the menus.
+- All-new original music (a harvest waltz, a folk shuffle and more) and sound effects.
+- Still family friendly: smiling jack-o'-lanterns, scarecrows, hay bales, corn mazes and pies, with nothing scary.
+
+### Upgrading from 1.x
+- The installer removes Maple Lane Finds 1.x before it installs, and the game now lives in the Ironite folder so Ironite Launcher finds it. Version 2 is a new game, so it starts a fresh save.
+
+## [1.0.0] - 2026-10-31
+- First release: five autumn scenes, five puzzles, Relaxed, Normal and Challenge modes.

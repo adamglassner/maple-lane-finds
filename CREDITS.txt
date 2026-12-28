@@ -1,11 +1,10 @@
-MIDNIGHT LANE FINDS  (v@VERSION@)
+MAPLE LANE FINDS  (v@VERSION@)
 
-Story, scenes, puzzles, music and sound: Ironite.
-Finale tune: Auld Lang Syne, traditional Scottish melody (public domain).
+Story, scenes, puzzles, music and sound: Ironite. All music is original.
 
 3D scenes modelled in code and rendered with Blender Cycles (blender.org).
 Built with Go and Ebitengine (Apache License 2.0, ebitengine.org).
-Lettering: Limelight, EB Garamond and La Belle Aurore (SIL Open Font License
-1.1). See FONT-LICENSES.txt.
+Lettering: Rye and EB Garamond (SIL Open Font License 1.1) and Homemade Apple
+(Apache License 2.0). See FONT-LICENSES.txt.
 
-Port Ellery and everyone in it are made up.
+Maple Lane, Harlow County and everyone in them are made up.

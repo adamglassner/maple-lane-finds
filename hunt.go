@@ -89,7 +89,7 @@ func pauseCard() {
 	openCard("Paused", "Your progress is saved as you go.",
 		&Button{Label: "Keep Playing", Do: closeCard},
 		&Button{Label: "Options", Do: func() { game.overlay = newOptions() }},
-		&Button{Label: "Scrapbook", Do: func() { goTo(newBook()) }})
+		&Button{Label: "Map Book", Do: func() { goTo(newBook()) }})
 }
 
 func scramble(s string, r *rand.Rand) string {

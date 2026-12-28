@@ -1,7 +1,7 @@
 ; Shared template for the standalone Ironite game setups.
 ; AppGuid is defined with Inno's escaped brace, e.g. "{{6DDF...}", which
 ; Inno reads as the literal AppId {6DDF...}.
-; Don't compile this file directly: compile MidnightLaneFindsSetup.iss, which sets the
+; Don't compile this file directly: compile MapleLaneFindsSetup.iss, which sets the
 ; #defines below and includes it.
 ;
 ; Each game installs into <Ironite folder>\Games\<Game>, the same place the
@@ -14,7 +14,7 @@
   #error Inno Setup 6.3 or newer is required to build this installer.
 #endif
 #ifndef Bundle
-  #error Compile MidnightLaneFindsSetup.iss, not this template.
+  #error Compile MapleLaneFindsSetup.iss, not this template.
 #endif
 #define Files "..\dist"
 
@@ -72,6 +72,8 @@ Name: "{autodesktop}\{#GameName}"; Filename: "{app}\Games\{#Bundle}\{#Exe}"; Wor
 
 [Run]
 Filename: "{app}\Games\{#Bundle}\{#Exe}"; Description: "Play {#GameName} now"; Flags: nowait postinstall skipifsilent runasoriginaluser
+; the game's own updater runs setup with /SILENT /RELAUNCH=1: start the game again when done
+Filename: "{app}\Games\{#Bundle}\{#Exe}"; Flags: nowait runasoriginaluser; Check: RelaunchWanted
 
 [UninstallRun]
 Filename: "{sys}\taskkill.exe"; Parameters: "/F /T /IM {#Exe}"; Flags: runhidden; RunOnceId: "Stop{#Bundle}"
@@ -91,6 +93,35 @@ function ShouldSkipPage(PageID: Integer): Boolean;
 begin
   Result := (PageID = wpSelectDir) and RegValueExists(HKLM64, 'Software\Ironite', 'InstallDir');
 end;
+
+function RelaunchWanted: Boolean;
+begin
+  Result := WizardSilent and (ExpandConstant('{param:RELAUNCH|0}') = '1');
+end;
+
+#ifdef OldAppId
+// Remove an older edition of the game that installed under a different id (saves are kept).
+procedure RemoveOldEdition(const Root: Integer);
+var
+  Cmd: string;
+  Code: Integer;
+begin
+  if RegQueryStringValue(Root, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{#OldAppId}', 'UninstallString', Cmd) then
+  begin
+    Log('Removing the old edition: ' + Cmd);
+    Exec(RemoveQuotes(Cmd), '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART', '', SW_HIDE, ewWaitUntilTerminated, Code);
+  end;
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssInstall then
+  begin
+    RemoveOldEdition(HKCU);
+    RemoveOldEdition(HKLM);
+  end;
+end;
+#endif
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin

@@ -64,7 +64,7 @@ func newMenu() *Menu {
 	} else {
 		add("Begin", func() { chooseDiff(func() { save.Started = true; writeSave(); resume(0) }) })
 	}
-	add("Scrapbook", func() { goTo(newBook()) })
+	add("Map Book", func() { goTo(newBook()) })
 	add("Options", func() { game.overlay = newOptions() })
 	add("Credits", func() { goTo(&Credits{}) })
 	add("Quit", func() { game.quit = true })
@@ -88,7 +88,7 @@ func (m *Menu) Update() {
 	}
 }
 
-// backdrop is the harbor city, drifting very slowly.
+// backdrop is the orchard on the night of the Lantern Walk, drifting very slowly.
 func backdrop(dst *ebiten.Image, t float64) {
 	z := 1.06 + .02*math.Sin(t*.05)
 	if !save.Motion {

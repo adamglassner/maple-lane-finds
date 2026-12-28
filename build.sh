@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Builds Midnight Lane Finds for Windows (64-bit).
-# Output: dist/MidnightLaneFinds/ with MidnightLaneFinds.exe and its text files, ready for the
-# Ironite Launcher (the release zip) or for installer/MidnightLaneFindsSetup.iss.
+# Builds Maple Lane Finds for Windows (64-bit).
+# Output: dist/MapleLaneFinds/ with MapleLaneFinds.exe and its text files, ready for the
+# Ironite Launcher (the release zip) or for installer/MapleLaneFindsSetup.iss.
 # Needs Go 1.24+ and bash (Git Bash on Windows is fine). No C compiler needed.
 set -euo pipefail
 cd "$(dirname "$0")"
 ROOT=$PWD
-BUNDLE=MidnightLaneFinds
-EXE=MidnightLaneFinds
+BUNDLE=MapleLaneFinds
+EXE=MapleLaneFinds
 OUT=$ROOT/dist
 export GOFLAGS=-mod=mod
 rm -rf "$OUT" && mkdir -p "$OUT/$BUNDLE"
@@ -17,7 +17,7 @@ VERSION=$(grep -m1 -oE '^## \[[0-9.]+' CHANGELOG.md | tr -d '#[ ')
 # Windows resource (icon + version info) for the .exe
 ( cd tools/mkres && GOFLAGS=-mod=vendor go build -o "$ROOT/mkres.tmp" . )
 "$ROOT/mkres.tmp" -version "$VERSION" -icon icon-1024.png -out rsrc_windows_amd64.syso \
-  -name "Midnight Lane Finds" -exe "$EXE.exe" -internal "$EXE" -identity "Ironite.$BUNDLE" -desc "Midnight Lane Finds"
+  -name "Maple Lane Finds" -exe "$EXE.exe" -internal "$EXE" -identity "Ironite.$BUNDLE" -desc "Maple Lane Finds"
 rm -f "$ROOT/mkres.tmp"
 
 GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath \

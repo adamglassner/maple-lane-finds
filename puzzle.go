@@ -63,7 +63,7 @@ func (p *PuzzleScene) rules() {
 	openCard(p.c.PuzzleName, p.z.Rules(), &Button{Label: "Got It", Do: closeCard})
 }
 func (p *PuzzleScene) skip() {
-	openCard("Skip This Puzzle?", "The story will carry on without it. You can come back to it from the scrapbook whenever you like.",
+	openCard("Skip This Puzzle?", "The story will carry on without it. You can come back to it from Nora's map book whenever you like.",
 		&Button{Label: "Keep Trying", Do: closeCard}, &Button{Label: "Skip It", Do: p.next})
 }
 func (p *PuzzleScene) next() {
