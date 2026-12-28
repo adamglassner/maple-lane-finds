@@ -64,7 +64,7 @@ FinishedLabel={#GameName} is installed. Open it from the Start menu (Ironite fol
 Name: "desktopicon"; Description: "Create a &desktop shortcut for {#GameName}"; GroupDescription: "Shortcuts:"
 
 [Files]
-Source: "{#Files}\{#Bundle}\*"; DestDir: "{app}\Games\{#Bundle}"; Flags: ignoreversion sharedfile uninsnosharedfileprompt
+Source: "{#Files}\{#Bundle}\*"; DestDir: "{app}\Games\{#Bundle}"; Flags: ignoreversion recursesubdirs createallsubdirs sharedfile uninsnosharedfileprompt
 
 [Icons]
 Name: "{group}\{#GameName}"; Filename: "{app}\Games\{#Bundle}\{#Exe}"; WorkingDir: "{app}\Games\{#Bundle}"; Comment: "{#Tagline}"

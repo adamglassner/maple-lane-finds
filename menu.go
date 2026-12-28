@@ -55,6 +55,9 @@ func newMenu() *Menu {
 	m := &Menu{party: newParty(110), show: newShow(false)}
 	song("menu")
 	y := 560.0
+	if classicPath() != "" {
+		y = 520
+	}
 	add := func(s string, do func()) {
 		m.btn = append(m.btn, &Button{R: Rect{W/2 - 190, y, 380, 70}, Label: s, Do: do})
 		y += 82
@@ -66,6 +69,12 @@ func newMenu() *Menu {
 	}
 	add("Map Book", func() { goTo(newBook()) })
 	add("Options", func() { game.overlay = newOptions() })
+	if classicPath() != "" {
+		add("Classic (v1)", func() {
+			openCard("Maple Lane Finds Classic", "Play the original Maple Lane Finds from October 2026: five cozy autumn scenes and five puzzles. It opens in its own window, with its own saves, so anything you played in version 1 is still there. Close it to come back here.",
+				&Button{Label: "Play Classic", Do: func() { closeCard(); playClassic() }}, &Button{Label: "Not Now", Do: closeCard})
+		})
+	}
 	add("Credits", func() { goTo(&Credits{}) })
 	add("Quit", func() { game.quit = true })
 	return m
@@ -81,6 +90,12 @@ func chooseDiff(then func()) {
 }
 func (m *Menu) Update() {
 	m.t += 1.0 / 60
+	if classicRunning.Load() {
+		return // the Classic window is in front; wait quietly
+	}
+	if wanted == "" {
+		song("menu")
+	}
 	m.show.Update()
 	m.btn.Update()
 	if keyHit(ebiten.KeyEscape) {
